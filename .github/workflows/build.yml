@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Это позволит запускать сборку вручную кнопкой
+  workflow_dispatch:
 
 jobs:
   build:
@@ -21,13 +21,16 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+        sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
         pip install --upgrade buildozer cython
+
+    - name: Accept Android Licenses
+      run: |
+        yes | sdkmanager --licenses || true
 
     - name: Build with Buildozer
       run: |
-        # Если buildozer.spec лежит в корне, команда сработает сразу
-       yes | buildozer -v android debug
+        yes | buildozer -v android debug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
