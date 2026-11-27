@@ -17,3 +17,13 @@ requirements = python3,kivy
 orientation = portrait
 fullscreen = 1
 android.accept_sdk_license = True
+# Android API
+android.api = 33
+android.minapi = 24
+
+# NDK — используем тот, что уже есть в системе, и не качаем свой
+android.ndk = 27b
+android.ndk_api = 24
+
+# Отключаем скачивание NDK (важно!)
+android.ndk_path = /usr/local/lib/android/sdk/ndk/27.3.13750724
