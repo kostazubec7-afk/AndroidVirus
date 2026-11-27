@@ -26,11 +26,13 @@ jobs:
 
     - name: Accept Android Licenses
       run: |
+        mkdir -p ~/.android
+        touch ~/.android/repositories.cfg
         yes | sdkmanager --licenses || true
 
     - name: Build with Buildozer
       run: |
-        yes | buildozer -v android debug
+        buildozer -v android debug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
