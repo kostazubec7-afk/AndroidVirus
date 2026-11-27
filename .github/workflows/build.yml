@@ -27,7 +27,7 @@ jobs:
     - name: Build with Buildozer
       run: |
         # Если buildozer.spec лежит в корне, команда сработает сразу
-        buildozer -v android debug
+       yes | buildozer -v android debug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
