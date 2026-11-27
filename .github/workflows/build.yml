@@ -22,20 +22,7 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
-        pip install --upgrade buildozer cython
-
-    - name: Accept Android Licenses
-      run: |
-        mkdir -p ~/.android
-        touch ~/.android/repositories.cfg
-        yes | sdkmanager --licenses || true
-
-        - name: Configure NDK
-  run: |
-    # Заставляем Buildozer использовать системный NDK
-    echo "export ANDROIDNDK=/usr/local/lib/android/sdk/ndk/27.3.13750724" >> ~/.bashrc
-    echo "export ANDROID_NDK_HOME=/usr/local/lib/android/sdk/ndk/27.3.13750724" >> ~/.bashrc
-    echo "export ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/27.3.13750724" >> ~/.bashrc
+        pip install buildozer cython==0.29.33
 
     - name: Build with Buildozer
       run: |
